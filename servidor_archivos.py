@@ -16,6 +16,7 @@ import re
 import socket
 import sys
 import threading
+import unicodedata
 from datetime import datetime
 from email.parser import BytesParser
 from email.policy import default as email_policy
@@ -50,12 +51,23 @@ def nombre_seguro(nombre):
     return nombre.lstrip(".") or "archivo"
 
 
+def simplificar(nombre):
+    """Quita tildes, espacios y guiones: 'Canción - año 2.mp3' -> 'Cancionano2.mp3'."""
+    base, ext = os.path.splitext(nombre_seguro(nombre))
+    def limpiar(texto):
+        texto = unicodedata.normalize("NFKD", texto)
+        texto = "".join(c for c in texto if not unicodedata.combining(c))
+        return re.sub(r"[\s\-\u2010-\u2015]+", "", texto)
+    base, ext = limpiar(base), limpiar(ext)
+    return (base or "archivo") + ext
+
+
 def nombre_libre(nombre):
     base, ext = os.path.splitext(nombre)
     candidato, n = nombre, 1
     while os.path.exists(os.path.join(CARPETA, candidato)):
         n += 1
-        candidato = f"{base} ({n}){ext}"
+        candidato = f"{base}_{n}{ext}"
     return candidato
 
 
@@ -198,7 +210,7 @@ class Manejador(BaseHTTPRequestHandler):
                 datos = p.get_payload(decode=True) or b""
                 if not original:
                     continue
-                final = nombre_libre(nombre_seguro(original))
+                final = nombre_libre(simplificar(original))
                 with open(os.path.join(CARPETA, final), "wb") as f:
                     f.write(datos)
                 meta[final] = {"subido_por": nombre_persona,
