@@ -7,8 +7,8 @@ Cada persona entra desde el navegador, escribe su nombre, sube sus archivos y pu
 - Un solo archivo de Python, **sin instalar nada más**.
 - Funciona en Windows, Mac y Linux.
 - Muestra quién subió cada archivo y cuándo.
-- Simplifica los nombres al guardar: quita tildes, espacios y guiones (`Canción - año.mp3` → `Cancionano.mp3`).
-- Si se repite un nombre de archivo, no se borra el anterior: el nuevo queda como `archivo_2.pdf`.
+- Simplifica los nombres al guardar: quita tildes y cambia espacios y guiones por un solo guion (`Canción - año.mp3` → `Cancion-ano.mp3`).
+- Si se repite un nombre de archivo, no se borra el anterior: el nuevo queda como `archivo-2.pdf`.
 
 ---
 

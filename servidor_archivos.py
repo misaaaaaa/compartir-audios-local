@@ -52,13 +52,13 @@ def nombre_seguro(nombre):
 
 
 def simplificar(nombre):
-    """Quita tildes, espacios y guiones: 'Canción - año 2.mp3' -> 'Cancionano2.mp3'."""
+    """Quita tildes y cambia espacios/guiones por un solo guion: 'Canción - año 2.mp3' -> 'Cancion-ano-2.mp3'."""
     base, ext = os.path.splitext(nombre_seguro(nombre))
     def limpiar(texto):
         texto = unicodedata.normalize("NFKD", texto)
         texto = "".join(c for c in texto if not unicodedata.combining(c))
-        return re.sub(r"[\s\-\u2010-\u2015]+", "", texto)
-    base, ext = limpiar(base), limpiar(ext)
+        return re.sub(r"[\s\-\u2010-\u2015]+", "-", texto).strip("-")
+    base, ext = limpiar(base), re.sub(r"\s+", "", limpiar(ext))
     return (base or "archivo") + ext
 
 
@@ -67,7 +67,7 @@ def nombre_libre(nombre):
     candidato, n = nombre, 1
     while os.path.exists(os.path.join(CARPETA, candidato)):
         n += 1
-        candidato = f"{base}_{n}{ext}"
+        candidato = f"{base}-{n}{ext}"
     return candidato
 
 
