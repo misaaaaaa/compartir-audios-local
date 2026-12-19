@@ -428,3 +428,6 @@ FodyWeavers.xsd
 # Archivos subidos al servidor
 compartidos/
 __pycache__/
+
+# macOS
+.DS_Store
